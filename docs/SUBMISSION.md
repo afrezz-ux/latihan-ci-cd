@@ -8,7 +8,7 @@ Commit hasil perbaikan: `83b6db1 test: verify pre-commit formatting`. Hook tidak
 
 ## Latihan 2 - CI dan Pull Request
 
-Workflow `.github/workflows/ci.yml` menjalankan job bernama `quality` untuk lint Ruff, pemeriksaan format Black, dan tes coverage. Pull request dengan format yang tidak benar harus memperlihatkan job gagal; setelah perbaikan di-push ke branch yang sama, job harus lulus.
+Workflow `.github/workflows/ci.yml` menjalankan job bernama `quality` untuk lint Ruff, pemeriksaan format Black, dan tes coverage. Pull request dengan check yang gagal tidak dapat digabung sampai diperbaiki.
 
 ## Latihan 3 dan Tugas Akhir - Coverage Gate
 
@@ -19,6 +19,7 @@ Pull request tugas akhir: https://github.com/afrezz-ux/latihan-ci-cd/pull/1
 - CI run pertama gagal karena assertion tes sengaja mengharapkan nilai penjumlahan yang salah: https://github.com/afrezz-ux/latihan-ci-cd/actions/runs/50196792186
 - Setelah assertion diperbaiki, CI lulus: https://github.com/afrezz-ux/latihan-ci-cd/actions/runs/50197083372
 - Kegagalan PR ini berasal dari tes, bukan dari format/lint. Hook lokal terpisah sudah membuktikan bahwa format tidak sesuai ditolak sebelum commit.
+- Coverage gate diuji lokal dengan menambahkan fungsi tanpa test: coverage turun menjadi 50% dan pytest gagal dengan `Required test coverage of 80% not reached`. Fungsi uji sementara kemudian dihapus.
 - Coverage yang terukur setelah perbaikan: 100%; threshold workflow: 80%.
 
 ## Branch Protection
@@ -39,7 +40,7 @@ Codecov bersifat opsional pada materi dan tidak diaktifkan karena memerlukan tok
 Screenshot harus diambil dari tampilan GitHub/terminal yang sebenarnya:
 
 1. Percobaan commit yang gagal dan commit yang berhasil setelah perbaikan.
-2. PR yang sempat gagal lint/format, lalu lulus setelah perbaikan.
+2. PR yang sempat gagal check, lalu lulus setelah perbaikan.
 3. Actions run yang lulus dan menampilkan coverage.
 4. Settings > Branches atau rule pada `main` yang menunjukkan PR dan status `quality` diwajibkan.
 
