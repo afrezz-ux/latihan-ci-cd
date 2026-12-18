@@ -7,3 +7,7 @@ def test_tambah() -> None:
 
 def test_kurang() -> None:
     assert kurang(5, 3) == 2
+
+
+def test_tambah_dengan_nol() -> None:
+    assert tambah(2, 0) == 2
