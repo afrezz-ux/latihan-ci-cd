@@ -14,4 +14,4 @@ def test_tambah_dengan_nol() -> None:
 
 
 def test_tambah_hasil_yang_diharapkan() -> None:
-    assert tambah(2, 3) == 6
+    assert tambah(2, 3) == 5
