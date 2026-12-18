@@ -11,3 +11,7 @@ def test_kurang() -> None:
 
 def test_tambah_dengan_nol() -> None:
     assert tambah(2, 0) == 2
+
+
+def test_tambah_hasil_yang_diharapkan() -> None:
+    assert tambah(2, 3) == 5
